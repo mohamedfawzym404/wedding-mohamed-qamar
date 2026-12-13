@@ -17,6 +17,8 @@
   5) لينك الموقع : ابحث عن  id="mapLink"  وغيّر  href.
   6) الألوان     : في :root تحت — --navy / --black / --sky / --ink.
   7) الموسيقى    : استبدل الملف music.mp3 بملف تاني بنفس الاسم.
+  8) صور العروسين: الملفين portrait-groom.jpg و portrait-bride.jpg (مقاس 320px) — استبدلهم بنفس الأسماء.
+  9) صورة الجو (الديكور): couple-photo.jpg — استبدلها بنفس الاسم، أو امسح عنصر figure.bandphoto لو مش عايزها.
   ============================================================
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +74,7 @@
   .cover.gone{opacity:0;transform:scale(1.03);pointer-events:none;position:fixed;inset:0}
   .frame{
     position:relative;
+    z-index:1;
     width:100%;max-width:460px;
     padding:clamp(30px,8vw,52px) clamp(20px,6vw,38px);
     border:1px solid var(--line);
@@ -236,6 +239,55 @@
     margin-top:9px;
   }
 
+  /* ===== صورة جوّ (ديكور) ===== */
+  .bandphoto{margin:30px auto 0;max-width:440px}
+  .bandphoto-frame{
+    position:relative;padding:8px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(214,233,246,.06) 0%, rgba(5,8,15,.22) 100%);
+    box-shadow:0 22px 46px -30px rgba(0,0,0,.95);
+  }
+  .bandphoto-frame:before{
+    content:"";position:absolute;inset:4px;border:1px solid var(--line-soft);pointer-events:none;z-index:2;
+  }
+  .bandphoto img{
+    display:block;width:100%;height:auto;
+    aspect-ratio:3/2;object-fit:cover;object-position:50% 30%;
+  }
+
+  /* ===== صور العروسين ===== */
+  .portraits{
+    display:flex;justify-content:center;align-items:flex-start;
+    gap:clamp(14px,5vw,26px);
+    margin-top:4px;
+  }
+  .portrait{margin:0;width:clamp(112px,30vw,146px)}
+  .arch{
+    position:relative;
+    padding:5px;
+    border:1px solid var(--line);
+    border-radius:50% 50% 3px 3px / 34% 34% 3px 3px;
+    background:linear-gradient(180deg, rgba(214,233,246,.10) 0%, rgba(5,8,15,.34) 100%);
+    box-shadow:0 14px 34px -22px rgba(0,0,0,.9);
+  }
+  .arch:before{
+    content:"";position:absolute;inset:3px;pointer-events:none;
+    border:1px solid rgba(159,203,232,.20);
+    border-radius:50% 50% 2px 2px / 34% 34% 2px 2px;
+  }
+  .arch img{
+    display:block;width:100%;height:auto;aspect-ratio:1/1.14;
+    object-fit:cover;object-position:50% 22%;
+    border-radius:50% 50% 1px 1px / 34% 34% 1px 1px;
+    filter:saturate(.94) contrast(1.03) brightness(.99);
+  }
+  .portrait figcaption{
+    font-family:var(--serif);
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:11px;
+    text-align:center;
+  }
   .venue-name{
     font-family:var(--display);
     font-size:clamp(22px,6.4vw,30px);
@@ -337,6 +389,20 @@
       <p class="sub">يتشرّفان بدعوتكم لمشاركتهما فرحة الزفاف</p>
     </div>
 
+    <div class="block portraits-block">
+      <p class="label">العروسان</p>
+      <div class="portraits">
+        <figure class="portrait">
+          <div class="arch"><img src="portrait-groom.jpg" alt="العريس" width="320" height="320" decoding="async"></div>
+          <figcaption>العريس</figcaption>
+        </figure>
+        <figure class="portrait">
+          <div class="arch"><img src="portrait-bride.jpg" alt="العروس" width="320" height="316" decoding="async"></div>
+          <figcaption>العروس</figcaption>
+        </figure>
+      </div>
+    </div>
+
     <div class="block">
       <p class="label">التاريخ</p>
       <p class="date-main">الأحد ٢٠ ديسمبر ٢٠٢٦</p>
@@ -352,6 +418,12 @@
         <div class="cell"><b id="cd-s">٠٠</b><small>ثانية</small></div>
       </div>
     </div>
+
+    <figure class="bandphoto">
+      <div class="bandphoto-frame">
+        <img src="couple-photo.jpg" alt="" width="900" height="1054" decoding="async">
+      </div>
+    </figure>
 
     <div class="block">
       <p class="label">المكان</p>
